@@ -1,6 +1,6 @@
 Name:           gnome-screenshot
 Version:        3.8.3
-Release:        1%{?dist}
+Release:        3%{?dist}
 Summary:        A screenshot utility for GNOME
 
 Group:          Applications/System
@@ -56,6 +56,12 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &>/dev/null || :
 %doc %{_mandir}/man1/gnome-screenshot.1.gz
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 3.8.3-3
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 3.8.3-2
+- Mass rebuild 2013-12-27
+
 * Fri Jul 12 2013 Rui Matos <rmatos@redhat.com> - 3.8.3-1
 - Update to 3.8.3
 - Drop upstreamed patch
