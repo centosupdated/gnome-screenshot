@@ -1,12 +1,14 @@
 Name:           gnome-screenshot
-Version:        3.8.3
-Release:        3%{?dist}
+Version:        3.14.0
+Release:        2%{?dist}
 Summary:        A screenshot utility for GNOME
 
 Group:          Applications/System
 License:        GPLv2+
 URL:            http://www.gnome.org
-Source0:        http://download.gnome.org/sources/gnome-screenshot/3.8/gnome-screenshot-%{version}.tar.xz
+Source0:        http://download.gnome.org/sources/gnome-screenshot/3.14/gnome-screenshot-%{version}.tar.xz
+
+Patch0:         filenames.patch
 
 BuildRequires: gtk3-devel
 BuildRequires: libcanberra-devel
@@ -23,7 +25,7 @@ gnome-screenshot lets you take pictures of your screen.
 
 %prep
 %setup -q
-
+%patch0 -p1 -b .filenames
 
 %build
 %configure
@@ -33,10 +35,12 @@ make %{?_smp_mflags}
 %install
 make install DESTDIR=$RPM_BUILD_ROOT
 
-# the desktop file contains Canonical 'enhancements' which don't validate :-(
-# desktop-file-validate $RPM_BUILD_ROOT%%{_datadir}/applications/gnome-screenshot.desktop
-
 %find_lang %{name}
+
+
+%check
+desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/org.gnome.Screenshot.desktop
+
 
 %postun
 if [ $1 -eq 0 ]; then
@@ -51,25 +55,60 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &>/dev/null || :
 %doc COPYING
 %{_bindir}/gnome-screenshot
 %{_datadir}/GConf/gsettings/gnome-screenshot.convert
-%{_datadir}/applications/gnome-screenshot.desktop
+%{_datadir}/applications/org.gnome.Screenshot.desktop
+%{_datadir}/dbus-1/services/org.gnome.Screenshot.service
 %{_datadir}/glib-2.0/schemas/org.gnome.gnome-screenshot.gschema.xml
 %doc %{_mandir}/man1/gnome-screenshot.1.gz
 
 %changelog
-* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 3.8.3-3
-- Mass rebuild 2014-01-24
+* Thu May 14 2015 Rui Matos <rmatos@redhat.com> - 3.14.0-2
+- Don't use colons in filenames
+Resolves: #1162647
 
-* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 3.8.3-2
-- Mass rebuild 2013-12-27
+* Tue Sep 23 2014 Kalev Lember <kalevlember@gmail.com> - 3.14.0-1
+- Update to 3.14.0
 
-* Fri Jul 12 2013 Rui Matos <rmatos@redhat.com> - 3.8.3-1
-- Update to 3.8.3
-- Drop upstreamed patch
+* Tue Sep 16 2014 Kalev Lember <kalevlember@gmail.com> - 3.13.92-1
+- Update to 3.13.92
 
-* Mon Jun 24 2013 Matthias Clasen <mclasen@redhat.com> - 3.8.2-2
-- Update man page
+* Fri Sep 05 2014 Kalev Lember <kalevlember@gmail.com> - 3.13.90-2.gitcbdd3f5
+- Update to today's git snapshot (#1136959)
 
-* Mon May 13 2013 Matthias Clasen <mclasen@redhat.com> - 3.8.2-1
+* Thu Aug 21 2014 Kalev Lember <kalevlember@gmail.com> - 3.13.90-1
+- Update to 3.13.90
+- Validate the desktop file
+
+* Sat Aug 16 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 3.12.0-3
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_22_Mass_Rebuild
+
+* Sat Jun 07 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 3.12.0-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_Mass_Rebuild
+
+* Tue Mar 25 2014 Kalev Lember <kalevlember@gmail.com> - 3.12.0-1
+- Update to 3.12.0
+
+* Tue Feb 18 2014 Richard Hughes <rhughes@redhat.com> - 3.11.90-1
+- Update to 3.11.90
+
+* Tue Nov 19 2013 Richard Hughes <rhughes@redhat.com> - 3.10.1-1
+- Update to 3.10.1
+
+* Wed Sep 25 2013 Kalev Lember <kalevlember@gmail.com> - 3.10.0-1
+- Update to 3.10.0
+
+* Thu Aug 22 2013 Kalev Lember <kalevlember@gmail.com> - 3.9.90-1
+- Update to 3.9.90
+
+* Sat Aug 03 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 3.9.4-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_20_Mass_Rebuild
+
+* Tue Jul 16 2013 Richard Hughes <rhughes@redhat.com> - 3.9.4-1
+- Update to 3.9.4
+
+* Fri Jun 21 2013 Kalev Lember <kalevlember@gmail.com> - 3.9.3-1
+- Update to 3.9.3
+
+* Tue May 14 2013 Richard Hughes <rhughes@redhat.com> - 3.8.2-1
 - Update to 3.8.2
 
 * Mon Apr 15 2013 Kalev Lember <kalevlember@gmail.com> - 3.8.1-1
