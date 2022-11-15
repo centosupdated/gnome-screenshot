@@ -2,12 +2,14 @@
 
 Name:           gnome-screenshot
 Version:        40.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        A screenshot utility for GNOME
 
 License:        GPLv2+
 URL:            https://gitlab.gnome.org/GNOME/gnome-screenshot
 Source0:        https://download.gnome.org/sources/gnome-screenshot/40/gnome-screenshot-%{tarball_version}.tar.xz
+# https://bugzilla.redhat.com/show_bug.cgi?id=2078976
+Patch0:         gnome-screenshot-40.0-headless-fix.patch
 
 BuildRequires:  gcc
 BuildRequires:  gettext
@@ -57,6 +59,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/org.gnome.Screenshot.
 
 
 %changelog
+* Wed Jul 13 2022 David King <amigadave@amigadave.com> - 40.0-4
+- Fix headless mode (#2078976)
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 40.0-3
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
